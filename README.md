@@ -1,151 +1,34 @@
-# Домашнє завдання до Теми Поведінкові патерни Ітератор та Шаблонний метод
+# Design Patterns HW09
 
-# Реалізація патерну Шаблонний метод
+## Patterns
 
-## Опис завдання
+- Template Method
+- Iterator
 
-У цьому домашньому завданні вам необхідно реалізувати експорт користувацької статистики, використовуючи патерн Шаблонний метод. Ви повинні виокремити загальний алгоритм експорту у базовому класі, залишивши деталі форматування у конкретних підкласах.
+## Template Method
 
-Дані користувачів мають бути завантажені з API `https://jsonplaceholder.typicode.com/users`. Система повинна підтримувати експорт у три формати: CSV, JSON та XML.
+`DataExporter` contains the fixed export algorithm:
 
-Завдання має на меті навчити вас:
+1. load
+2. transform
+3. beforeRender
+4. render
+5. afterRender
+6. save
 
-- виокремлювати сталі етапи алгоритму;
-- інкапсулювати алгоритм у базовому класі;
-- реалізовувати варіативну поведінку через абстрактні та hook-методи.
+Concrete exporters only implement `render()` and `save()`.
 
-# Реалізація ітераторів для експортованих файлів
+## Iterators
 
-## Опис завдання
+The project has three iterators:
 
-Після реалізації експорту користувачів у формати CSV, JSON та XML, необхідно створити окремі ітератори для обходу даних, збережених у цих файлах.
+- `CsvIterator`
+- `JsonIterator`
+- `XmlIterator`
 
-Ітератори повинні надавати послідовний обхід елементів, інкапсулюючи логіку читання та парсингу файлів.
+Each iterator reads its own file format and allows iteration through `for...of`.
 
-Мета цієї частини завдання:
-
-- навчитися створювати власні ітератори для різних джерел даних;
-- практикувати інкапсуляцію обходу структури даних;
-- продемонструвати розуміння протоколу ітераторів.
-
-Структура проєкту:
-
-```
-/
-└── src/
-    ├── exporters/
-    │   ├── DataExporter.ts     # Базовий клас з шаблонним методом
-    │   ├── CsvExporter.ts      # Експорт у CSV
-    │   ├── JsonExporter.ts     # Експорт у JSON
-    │   └── XmlExporter.ts      # Експорт у XML
-    ├── iterators/
-    │   ├── CsvIterator.ts
-    │   ├── JsonIterator.ts
-    │   └── XmlIterator.ts
-    ├── data/
-    │   └── UserData.ts         # Тип даних користувачів
-    ├── main-iterate.ts
-    └── main.ts
-```
-
-**Запуск:**
-
-```
-npx ts-node ./src/main.ts
-```
-
-## Очікуваний результат \src\main.ts
-
-Після запуску демонстраційного файлу `main.ts` командою:
+## Run export
 
 ```bash
-npx ts-node ./src/main.ts
-```
-
-повинні створитися три файли з відповідними форматами:
-
-**`users.csv`**
-
-```css
-id,name,email,phone
-5,Chelsey Dietrich,Lucio_Hettinger@annie.ca,(254)954-1289
-10,Clementina DuBuque,Rey.Padberg@karina.biz,024-648-3804
-...
-```
-
-**`users.json`**
-
-```json
-[
-  {
-    "id": 5,
-    "name": "Chelsey Dietrich",
-    "email": "Lucio_Hettinger@annie.ca",
-    "phone": "(254)954-1289"
-  },
-  {
-    "id": 10,
-    "name": "Clementina DuBuque",
-    "email": "Rey.Padberg@karina.biz",
-    "phone": "024-648-3804"
-  },
-  {
-    "id": 3,
-    "name": "Clementine Bauch",
-    "email": "Nathan@yesenia.net",
-    "phone": "1-463-123-4447"
-  },
-  ...
-]
-```
-
-**`users.xml`**
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<users>
-  <user>
-    <id>5</id>
-    <name>Chelsey Dietrich</name>
-    <email>Lucio_Hettinger@annie.ca</email>
-    <phone>(254)954-1289</phone>
-  </user>
-  <user>
-    <id>10</id>
-    <name>Clementina DuBuque</name>
-    <email>Rey.Padberg@karina.biz</email>
-    <phone>024-648-3804</phone>
-  </user>
-  <user>
-    <id>3</id>
-    <name>Clementine Bauch</name>
-    <email>Nathan@yesenia.net</email>
-    <phone>1-463-123-4447</phone>
-  </user>
-  ...
-</users>
-<!-- Експорт згенеровано: 2024-04-28T18:00:30.123Z -->
-```
-
-## Очікуваний результат src\main-iterate.ts
-
-Після запуску ітератора для кожного файлу у консолі мають виводитись об'єкти типу `UserData`, наприклад:
-
-```bash
---- CSV ---
-{
-  id: 5,
-  name: 'Chelsey Dietrich',
-  email: 'Lucio_Hettinger@annie.ca',
-  phone: '(254)954-1289'
-}
-{
-  id: 10,
-  name: 'Clementina DuBuque',
-  email: 'Rey.Padberg@karina.biz',
-  phone: '024-648-3804'
-}
-...
-```
-
-Для всіх трьох форматів CSV, JSON, XML обхід повинен працювати однаково — по одному користувачу за ітерацію.
+npx ts-node src/main.ts
